@@ -5,8 +5,21 @@ import edu.masanz.da.ut4.utilidades.Util;
 import edu.masanz.da.ut4.vista.consola.GUI;
 
 public class Nivel {
+    private String titulo;
+    private int numNivel;
+    private String nivelInicial;
+    private String nivelActual;
+    private Personaje personaje;
+
 
     public Nivel(String titulo, String nivel, int numNivel) {
+        this.titulo = titulo;
+        this.numNivel = numNivel;
+        this.nivelInicial = nivel;
+        this.nivelActual = nivel;
+        try {
+
+        } catch (RuntimeException e) { }
     }
 
     public Personaje buscarPersonaje() {
@@ -41,26 +54,38 @@ public class Nivel {
     }
 
     public void mostrarMapa() {
+        for (int fila = 0; fila < 5; fila++) {
+            for (int columna = 0; columna < 6; columna++) {
+                if(fila == 2 && columna == 1) {
+                    GUI.mostrarCasilla(Const.JUGADOR);
+                }
+                GUI.mostrarCasilla(Const.LIBRE);
+            }
+
+            GUI.nuevaLinea();
+        }
     }
 
     public void gestionarAccion(String accion) {
     }
 
     public String getTitulo() {
-        return null;
+        return titulo;
     }
 
     public void reiniciar() {
+
     }
 
     public void siguienteNivel() {
+
     }
 
     public int getNumNivel() {
-        return 0;
+        return numNivel;
     }
 
     public String getNivelInicial() {
-        return null;
+        return nivelInicial;
     }
 }
