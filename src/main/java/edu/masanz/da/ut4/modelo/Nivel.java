@@ -34,6 +34,7 @@ public class Nivel {
     }
 
     public boolean contiene(int fila, int columna) {
+
         return false;
     }
 
@@ -50,7 +51,31 @@ public class Nivel {
     }
 
     public boolean mover(String accion) {
-        return false;
+        int playerRow = personaje.getFila();
+        int playerColumn = personaje.getColumna();
+        if (accion == null || accion.isBlank()) {
+            return false;
+        }
+        switch (accion) {
+            case "W":
+                playerRow--;
+                break;
+            case "A":
+                playerColumn--;
+                break;
+            case "S":
+                playerRow++;
+                break;
+            case "D":
+                playerColumn++;
+                break;
+            default:
+                return false;
+        }
+        personaje.setFila(playerRow);
+        personaje.setColumna(playerColumn);
+
+        return true;
     }
 
     public void mostrarMapa() {
@@ -74,6 +99,7 @@ public class Nivel {
     }
 
     public void reiniciar() {
+    this.nivelActual = nivelInicial;
 
     }
 
